@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Matrix multiplication on systolic arrays, and why it's important for LLMs"
+title: "Systolic array matrix multiplication for LLMs, with interactive hardware simulator"
 date: 2026-08-17
 categories: AI-hardware
 ---
