@@ -1,16 +1,53 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About | George Sung",
   description:
     "About Jou-ching (George) Sung: AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+  alternates: {
+    canonical: "/about/",
+  },
+  openGraph: {
+    title: "About | George Sung",
+    description:
+      "About Jou-ching (George) Sung: AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+    url: "/about/",
+    type: "profile",
+  },
+};
+
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: "https://www.georgesung.com/about/",
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://www.georgesung.com/#person",
+    name: "George Sung",
+    alternateName: "Jou-ching Sung",
+    url: "https://www.georgesung.com/",
+    image: "https://www.georgesung.com/assets/img/profile_photo.png",
+    jobTitle: "Founding AI Engineer & Tech Lead",
+    description:
+      "AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+    sameAs: [
+      "https://www.linkedin.com/in/georgesung/",
+      "https://github.com/georgesung",
+      "https://huggingface.co/georgesung",
+    ],
+  },
 };
 
 export default function AboutPage() {
   return (
     <div className="container max-w-4xl mx-auto px-4 py-12 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+      />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
         {/* Profile Image & Quick Links Column */}
         <div className="md:col-span-1 flex flex-col items-center text-center">

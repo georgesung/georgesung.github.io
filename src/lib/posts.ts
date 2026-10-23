@@ -9,6 +9,7 @@ export interface Post {
   category: string;
   displayCategory: string;
   excerpt: string;
+  image?: string;
   content: string;
 }
 
@@ -80,6 +81,23 @@ export function getAllPosts(): Post[] {
         }
       }
 
+      // Extract featured image: prefer front-matter `image`, otherwise the first image in content
+      let image: string | undefined = typeof data.image === "string" ? data.image : undefined;
+      if (!image && content) {
+        const mdImgMatch = content.match(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/);
+        const htmlImgMatch = content.match(/<img\s+[^>]*src=["']([^"']+)["']/i);
+        if (mdImgMatch && htmlImgMatch) {
+          image =
+            (mdImgMatch.index ?? Infinity) < (htmlImgMatch.index ?? Infinity)
+              ? mdImgMatch[1]
+              : htmlImgMatch[1];
+        } else if (mdImgMatch) {
+          image = mdImgMatch[1];
+        } else if (htmlImgMatch) {
+          image = htmlImgMatch[1];
+        }
+      }
+
       return {
         title: data.title || "Untitled",
         date: postDate,
@@ -87,6 +105,7 @@ export function getAllPosts(): Post[] {
         category,
         displayCategory: typeof displayCategory === "string" ? displayCategory : "General",
         excerpt,
+        image,
         content,
       };
     });

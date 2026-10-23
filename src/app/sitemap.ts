@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, priority: 1 },
     { url: `${SITE_URL}/about/`, priority: 0.5 },
+    { url: `${SITE_URL}/tennis-match-simulator/`, priority: 0.7 },
     ...posts.map((post) => ({
       // Trailing slash to match the site's permalink shape (/:category/:slug/)
       url: `${SITE_URL}/${post.category}/${post.slug}/`,

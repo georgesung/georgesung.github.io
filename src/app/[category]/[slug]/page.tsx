@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import { Marked } from "marked";
@@ -60,7 +61,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category, slug } = await params;
   const post = getPostBySlug(category, slug);
   
@@ -70,9 +71,36 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
+  const canonicalPath = `/${post.category}/${post.slug}/`;
+  const ogImage = post.image || "/assets/img/profile_photo.png";
+
   return {
     title: `${post.title} | George Sung`,
     description: post.excerpt,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: canonicalPath,
+      siteName: "George Sung",
+      type: "article",
+      publishedTime: `${post.date}T00:00:00Z`,
+      authors: ["George Sung"],
+      images: [
+        {
+          url: ogImage,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: post.image ? "summary_large_image" : "summary",
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
+    },
   };
 }
 
@@ -130,6 +158,41 @@ export default async function PostPage({ params }: PageProps) {
   const toc = extractToc(post.content);
   const showToc = toc.length >= 3;
 
+  const postUrl = `https://www.georgesung.com/${post.category}/${post.slug}/`;
+  const postImage = post.image
+    ? post.image.startsWith("http")
+      ? post.image
+      : `https://www.georgesung.com${post.image}`
+    : "https://www.georgesung.com/assets/img/profile_photo.png";
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: `${post.date}T00:00:00Z`,
+    url: postUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl,
+    },
+    image: [postImage],
+    author: {
+      "@type": "Person",
+      "@id": "https://www.georgesung.com/#person",
+      name: "George Sung",
+      alternateName: "Jou-ching Sung",
+      url: "https://www.georgesung.com/about/",
+    },
+    publisher: {
+      "@type": "Person",
+      "@id": "https://www.georgesung.com/#person",
+      name: "George Sung",
+      url: "https://www.georgesung.com/",
+    },
+    articleSection: post.displayCategory,
+  };
+
   return (
     <div
       className={cn(
@@ -139,6 +202,10 @@ export default async function PostPage({ params }: PageProps) {
         showToc && "toc:max-w-[72rem]",
       )}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <article className="min-w-0 flex-1 px-4 py-12 md:py-16">
         <div className="mb-8">
           <Link 

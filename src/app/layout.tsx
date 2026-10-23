@@ -17,9 +17,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.georgesung.com"),
   title: "George Sung | AI/ML Engineer",
   description:
-    "Personal blog of George Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+  authors: [{ name: "George Sung", url: "https://www.georgesung.com/about/" }],
+  creator: "George Sung",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://www.georgesung.com/",
+    siteName: "George Sung",
+    title: "George Sung | AI/ML Engineer",
+    description:
+      "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    images: [
+      {
+        url: "/assets/img/profile_photo.png",
+        alt: "George Sung",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "George Sung | AI/ML Engineer",
+    description:
+      "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    images: ["/assets/img/profile_photo.png"],
+  },
   icons: {
     icon: "/favicon.svg",
   },
@@ -79,7 +104,7 @@ export default function RootLayout({
 
             <nav className="flex items-center gap-6">
               <Link 
-                href="/about" 
+                href="/about/" 
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 About

@@ -1,11 +1,49 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "George Sung | AI/ML Engineer",
   description:
     "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "/",
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.georgesung.com/#website",
+      url: "https://www.georgesung.com/",
+      name: "George Sung",
+      description:
+        "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+      publisher: {
+        "@id": "https://www.georgesung.com/#person",
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.georgesung.com/#person",
+      name: "George Sung",
+      alternateName: "Jou-ching Sung",
+      url: "https://www.georgesung.com/",
+      image: "https://www.georgesung.com/assets/img/profile_photo.png",
+      jobTitle: "AI/ML Engineer",
+      sameAs: [
+        "https://www.linkedin.com/in/georgesung/",
+        "https://github.com/georgesung",
+        "https://huggingface.co/georgesung",
+      ],
+    },
+  ],
 };
 
 export default function Home() {
@@ -13,6 +51,10 @@ export default function Home() {
 
   return (
     <div className="container max-w-4xl mx-auto px-4 py-12 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       {/* Hero Section */}
       <section className="mb-16 md:mb-24">
         <div className="max-w-2xl">
@@ -28,7 +70,7 @@ export default function Home() {
           </p>
           <div className="flex gap-4">
             <Link
-              href="/about"
+              href="/about/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors"
             >
               More about me <ArrowRight size={16} />
@@ -75,7 +117,7 @@ export default function Home() {
                 </div>
 
                 <h3 className="text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                  <Link href={`/${post.category}/${post.slug}`} className="block">
+                  <Link href={`/${post.category}/${post.slug}/`} className="block">
                     {post.title}
                   </Link>
                 </h3>
@@ -88,7 +130,7 @@ export default function Home() {
 
                 <div className="mt-1">
                   <Link
-                    href={`/${post.category}/${post.slug}`}
+                    href={`/${post.category}/${post.slug}/`}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
                   >
                     Read article <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
