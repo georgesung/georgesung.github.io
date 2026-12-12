@@ -2,13 +2,16 @@
 
 /*
  * Dumps the entire georgesung.com site (Homepage, About, Projects, and all Articles)
- * into a single self-contained Markdown file suitable for humans and LLMs.
+ * into self-contained Markdown files suitable for humans and AI agents:
+ *   - public/georgesung.md   (full site dump)
+ *   - public/llms-full.txt   (full site dump, standard /llms-full.txt convention)
+ *   - public/llms.txt        (concise site index, standard /llms.txt convention)
  *
  * Usage:
  *   node scripts/dump-site-md.mjs [outputPath]
  *
- * Defaults to public/georgesung.md (gitignored locally, copied into out/georgesung.md
- * during `next build` and served at https://www.georgesung.com/georgesung.md).
+ * Without arguments, writes all three files to public/ (all gitignored locally,
+ * copied into out/ during `next build` and served on georgesung.com).
  */
 
 import fs from "fs";
@@ -88,6 +91,35 @@ function loadPosts() {
         }
       }
 
+      // Extract a concise summary (TLDR or first non-heading paragraph) for llms.txt
+      let excerpt = "";
+      const tldrMatch = content.match(
+        /(?:^|\n)#{1,2}\s+TLDR\s*\r?\n+([\s\S]*?)(?=\r?\n#{1,6}|$)/i,
+      );
+      if (tldrMatch) {
+        excerpt = tldrMatch[1].trim();
+      } else {
+        const paragraphs = content
+          .split(/\n\s*\n+/)
+          .map((p) => p.trim())
+          .filter(
+            (p) =>
+              p.length > 0 &&
+              !p.startsWith("#") &&
+              !p.startsWith("!") &&
+              !p.startsWith("["),
+          );
+        if (paragraphs.length > 0) excerpt = paragraphs[0];
+      }
+      excerpt = excerpt
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/[*_`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (excerpt.length > 220) {
+        excerpt = excerpt.slice(0, 217).trimEnd() + "...";
+      }
+
       return {
         file,
         slug,
@@ -98,6 +130,7 @@ function loadPosts() {
         date,
         url: `${SITE_URL}/${category}/${slug}/`,
         ref: `${category}/${slug}`,
+        excerpt,
         content: content.trim(),
       };
     });
@@ -267,11 +300,61 @@ function renderArticles(posts, projectByPostRef) {
   return lines.join("\n");
 }
 
+function renderLlmsIndex(projects, posts, projectByPostRef) {
+  const lines = [
+    "# George Sung",
+    "",
+    "> Personal website, technical writing, and interactive projects of Jou-ching (George) Sung — AI/ML engineer focused on LLM post-training, reinforcement learning, AI systems, and hardware.",
+    "",
+    "## Full Site Content",
+    "",
+    `- [Full site Markdown dump](${SITE_URL}/georgesung.md): Complete text of the homepage, bio, experience, projects, and all articles in one file.`,
+    `- [llms-full.txt](${SITE_URL}/llms-full.txt): Same full site dump at the standard llms-full.txt path.`,
+    "",
+    "## Pages",
+    "",
+    `- [Home](${SITE_URL}/): Overview and filterable Writing & Projects feed.`,
+    `- [About](${SITE_URL}/about/): Bio, background, and career timeline (GAZAI, Amazon, BMW, AMD).`,
+    "",
+    "## Projects",
+    "",
+  ];
+
+  projects.forEach((project) => {
+    const highlight = project.highlight ? ` (${project.highlight})` : "";
+    const repo = project.repoUrl ? ` [GitHub](${project.repoUrl})` : "";
+    lines.push(
+      `- [${project.title}](${project.url})${highlight}: ${project.description}${repo}`,
+    );
+  });
+
+  lines.push("", "## Articles", "");
+
+  posts.forEach((post) => {
+    const project = projectByPostRef.get(post.ref);
+    const projectNote = project
+      ? ` Related project: [${project.title}](${project.url}).`
+      : "";
+    lines.push(
+      `- [${post.title}](${post.url}) (${post.date}, ${post.displayCategory}): ${post.excerpt}${projectNote}`,
+    );
+  });
+
+  lines.push(
+    "",
+    "## Profiles",
+    "",
+    "- [GitHub](https://github.com/georgesung)",
+    "- [LinkedIn](https://www.linkedin.com/in/georgesung/)",
+    "- [HuggingFace](https://huggingface.co/georgesung)",
+    "",
+  );
+
+  return lines.join("\n");
+}
+
 function main() {
-  const outputArg = process.argv[2] || "public/georgesung.md";
-  const outputPath = path.isAbsolute(outputArg)
-    ? outputArg
-    : path.join(process.cwd(), outputArg);
+  const outputArg = process.argv[2];
 
   const projects = loadProjects();
   const posts = loadPosts();
@@ -286,6 +369,7 @@ function main() {
     "",
     `- **Website:** ${SITE_URL}/`,
     `- **About:** ${SITE_URL}/about/`,
+    `- **Index (llms.txt):** ${SITE_URL}/llms.txt`,
     "- **LinkedIn:** https://www.linkedin.com/in/georgesung/",
     "- **GitHub:** https://github.com/georgesung",
     "- **HuggingFace:** https://huggingface.co/georgesung",
@@ -294,20 +378,41 @@ function main() {
     "",
   ].join("\n");
 
-  const fullMarkdown = [
-    header,
-    extractHomepage(),
-    extractAboutPage(),
-    renderProjects(projects, postByRef),
-    renderArticles(posts, projectByPostRef),
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const fullMarkdown =
+    [
+      header,
+      extractHomepage(),
+      extractAboutPage(),
+      renderProjects(projects, postByRef),
+      renderArticles(posts, projectByPostRef),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .trimEnd() + "\n";
 
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, fullMarkdown.trimEnd() + "\n", "utf8");
+  if (outputArg) {
+    const outputPath = path.isAbsolute(outputArg)
+      ? outputArg
+      : path.join(process.cwd(), outputArg);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, fullMarkdown, "utf8");
+    console.log(
+      `Generated ${path.relative(process.cwd(), outputPath)} (${projects.length} projects, ${posts.length} articles)`,
+    );
+    return;
+  }
+
+  const publicDir = path.join(process.cwd(), "public");
+  fs.mkdirSync(publicDir, { recursive: true });
+
+  const llmsIndex = renderLlmsIndex(projects, posts, projectByPostRef);
+
+  fs.writeFileSync(path.join(publicDir, "georgesung.md"), fullMarkdown, "utf8");
+  fs.writeFileSync(path.join(publicDir, "llms-full.txt"), fullMarkdown, "utf8");
+  fs.writeFileSync(path.join(publicDir, "llms.txt"), llmsIndex, "utf8");
+
   console.log(
-    `Generated ${path.relative(process.cwd(), outputPath)} (${projects.length} projects, ${posts.length} articles)`,
+    `Generated public/georgesung.md, public/llms-full.txt, and public/llms.txt (${projects.length} projects, ${posts.length} articles)`,
   );
 }
 

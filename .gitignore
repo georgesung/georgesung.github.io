@@ -49,5 +49,7 @@ gsung_stash
 # Claude Code local settings (per-machine permissions; launch.json IS committed)
 .claude/settings.local.json
 
-# Generated full-site Markdown dump (rebuilt on demand and in CI)
+# Generated full-site Markdown dumps & LLM index (rebuilt on demand and in CI)
 /public/georgesung.md
+/public/llms.txt
+/public/llms-full.txt
