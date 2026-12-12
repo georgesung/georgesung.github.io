@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { getProjectForPost } from "@/lib/projects";
 import { notFound } from "next/navigation";
 import { Marked } from "marked";
 import { createHighlighter } from "shiki";
 import { createSlugger, extractToc } from "@/lib/headings";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TableOfContentsDetails } from "@/components/TableOfContentsDetails";
+import { RelatedProjectCallout } from "@/components/RelatedProjectCallout";
 import { cn } from "@/lib/utils";
 import { BackToTop } from "@/components/BackToTop";
 import Link from "next/link";
@@ -157,6 +159,7 @@ export default async function PostPage({ params }: PageProps) {
   // Not worth the furniture on a post with barely any structure.
   const toc = extractToc(post.content);
   const showToc = toc.length >= 3;
+  const relatedProject = getProjectForPost(post.category, post.slug);
 
   const postUrl = `https://www.georgesung.com/${post.category}/${post.slug}/`;
   const postImage = post.image
@@ -234,6 +237,8 @@ export default async function PostPage({ params }: PageProps) {
             {post.title}
           </h1>
         </header>
+
+        {relatedProject && <RelatedProjectCallout project={relatedProject} />}
 
         {showToc && <TableOfContentsDetails toc={toc} />}
 

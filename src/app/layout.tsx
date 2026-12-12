@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.georgesung.com"),
   title: "George Sung | AI/ML Engineer",
   description:
-    "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
   authors: [{ name: "George Sung", url: "https://www.georgesung.com/about/" }],
   creator: "George Sung",
   openGraph: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "George Sung",
     title: "George Sung | AI/ML Engineer",
     description:
-      "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+      "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
     images: [
       {
         url: "/assets/img/profile_photo.png",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "George Sung | AI/ML Engineer",
     description:
-      "Personal blog of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+      "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
     images: ["/assets/img/profile_photo.png"],
   },
   icons: {
