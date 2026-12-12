@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, ExternalLink, Tag } from "lucide-react";
+import { BookOpen, Calendar, Clock, ExternalLink, Tag } from "lucide-react";
 import { Github } from "@/components/icons";
 import type { Project } from "@/lib/projects";
 
@@ -162,17 +162,14 @@ export function WorkFeed({ items }: { items: FeedItem[] }) {
                   </p>
                 )}
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <div className="mt-1 flex flex-wrap items-center gap-2">
                   {item.postHref && (
                     <Link
                       href={item.postHref}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
                     >
-                      Read article{" "}
-                      <ArrowRight
-                        size={14}
-                        className="group-hover:translate-x-1 transition-transform"
-                      />
+                      <BookOpen size={14} className="opacity-75" />
+                      <span>Read article</span>
                     </Link>
                   )}
 
@@ -181,11 +178,7 @@ export function WorkFeed({ items }: { items: FeedItem[] }) {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={
-                        isStandaloneProject
-                          ? "inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                          : "inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-                      }
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
                     >
                       <span>
                         {isStandaloneProject
@@ -203,7 +196,7 @@ export function WorkFeed({ items }: { items: FeedItem[] }) {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-colors"
                     >
                       <Github size={14} />
                       <span>GitHub</span>

@@ -132,7 +132,7 @@ export default function RootLayout({
 
         <footer className="border-t border-border bg-muted/30">
           <div className="site-frame container max-w-4xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <p>© {new Date().getFullYear()} Jou-ching (George) Sung. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Jou-ching (George) Sung</p>
           </div>
         </footer>
       </body>
