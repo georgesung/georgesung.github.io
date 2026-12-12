@@ -15,7 +15,15 @@ export const metadata: Metadata = {
     description:
       "About Jou-ching (George) Sung: AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
     url: "/about/",
+    siteName: "George Sung",
+    locale: "en_US",
     type: "profile",
+    images: [
+      {
+        url: "/assets/img/profile_photo.png",
+        alt: "George Sung",
+      },
+    ],
   },
 };
 

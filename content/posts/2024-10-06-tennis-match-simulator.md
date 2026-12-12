@@ -9,7 +9,7 @@ categories: Tennis
 
 I built a tennis match simulator to answer questions like "If I win just 53% of points, how likely am I to win the match?" (spoiler: 79% chance). Ran Monte-Carlo simulations and plotted S-curves to visualize this, plus analyzed the effects of different match rules like best of 5 sets, fast 4, etc.
 
-The simulator is live on [tennis-match-simulator.georgesung.com](https://tennis-match-simulator.georgesung.com/).
+The simulator is live on [georgesung.com/tennis-match-simulator](https://www.georgesung.com/tennis-match-simulator/).
 
 Further discussions can be found on the [Talk Tennis forums](https://tt.tennis-warehouse.com/index.php?threads/tennis-match-score-simulator-points-won-matches-won.776279/) and [Reddit](https://www.reddit.com/r/10s/comments/1fxr7u9/tennis_match_win_simulator/).
 
@@ -21,7 +21,7 @@ Ever wondered:
 
 Tennis is my main hobby, and I've certainly wondered about this. So I decided to build a tennis match simulator to find out!
 
-[tennis-match-simulator.georgesung.com](https://tennis-match-simulator.georgesung.com/)
+[georgesung.com/tennis-match-simulator](https://www.georgesung.com/tennis-match-simulator/)
 
 <img src="/assets/img/tennis-match-simulator/demo.png" alt="app screenshot" style="width: 80%;" />
 

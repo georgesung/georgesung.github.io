@@ -23,7 +23,7 @@
     "title": "Tennis Match Simulator",
     "ctaLabel": "Launch Simulator",
     "description": "Client-side Monte Carlo tennis match simulator exploring point-win vs. match-win probabilities and scoring formats.",
-    "url": "https://tennis-match-simulator.georgesung.com/",
+    "url": "https://www.georgesung.com/tennis-match-simulator/",
     "repoUrl": "https://github.com/georgesung/tennis-match-simulator",
     "displayCategory": "Tennis",
     "postRef": "tennis/tennis-match-simulator"
