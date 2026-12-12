@@ -62,6 +62,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="/georgesung.md"
+          title="Full site content in Markdown"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -133,6 +139,15 @@ export default function RootLayout({
         <footer className="border-t border-border bg-muted/30">
           <div className="site-frame container max-w-4xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Jou-ching (George) Sung</p>
+            <p>
+              AI-friendly full site dump:{" "}
+              <a
+                href="/georgesung.md"
+                className="font-mono text-foreground/90 underline underline-offset-4 hover:text-foreground transition-colors"
+              >
+                georgesung.md
+              </a>
+            </p>
           </div>
         </footer>
       </body>
