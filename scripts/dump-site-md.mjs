@@ -246,6 +246,13 @@ function extractAboutPage() {
     lines.push("");
   }
 
+  const educationMatch = content.match(
+    /\{\/\*\s*Education\s*\*\/\}[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/,
+  );
+  if (educationMatch) {
+    lines.push("### Education", "", cleanText(educationMatch[1]), "");
+  }
+
   return lines.join("\n");
 }
 
@@ -304,7 +311,7 @@ function renderLlmsIndex(projects, posts, projectByPostRef) {
   const lines = [
     "# George Sung",
     "",
-    "> Personal website, technical writing, and interactive projects of Jou-ching (George) Sung — AI/ML engineer focused on LLM post-training, reinforcement learning, AI systems, and hardware.",
+    "> Personal website, technical writing, and interactive projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training, reinforcement learning, AI systems, and hardware.",
     "",
     "## Full Site Content",
     "",
@@ -346,7 +353,7 @@ function renderLlmsIndex(projects, posts, projectByPostRef) {
     "",
     "- [GitHub](https://github.com/georgesung)",
     "- [LinkedIn](https://www.linkedin.com/in/georgesung/)",
-    "- [HuggingFace](https://huggingface.co/georgesung)",
+    "- [Hugging Face](https://huggingface.co/georgesung)",
     "",
   );
 
@@ -372,7 +379,7 @@ function main() {
     `- **Index (llms.txt):** ${SITE_URL}/llms.txt`,
     "- **LinkedIn:** https://www.linkedin.com/in/georgesung/",
     "- **GitHub:** https://github.com/georgesung",
-    "- **HuggingFace:** https://huggingface.co/georgesung",
+    "- **Hugging Face:** https://huggingface.co/georgesung",
     `- **Generated:** ${new Date().toISOString().split("T")[0]}`,
     `- **Contents:** Homepage, About, ${projects.length} Projects, ${posts.length} Articles`,
     "",

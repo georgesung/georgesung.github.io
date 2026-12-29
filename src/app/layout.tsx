@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.georgesung.com"),
-  title: "George Sung | AI/ML Engineer",
+  title: "George Sung | AI/ML Engineer — LLM Post-Training & RL",
   description:
-    "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    "Personal website, writing, and projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training and RL. Ex-Amazon, BMW, and AMD.",
   authors: [{ name: "George Sung", url: "https://www.georgesung.com/about/" }],
   creator: "George Sung",
   openGraph: {
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.georgesung.com/",
     siteName: "George Sung",
-    title: "George Sung | AI/ML Engineer",
+    title: "George Sung | AI/ML Engineer — LLM Post-Training & RL",
     description:
-      "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+      "Personal website, writing, and projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training and RL. Ex-Amazon, BMW, and AMD.",
     images: [
       {
         url: "/assets/img/profile_photo.png",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "George Sung | AI/ML Engineer",
+    title: "George Sung | AI/ML Engineer — LLM Post-Training & RL",
     description:
-      "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+      "Personal website, writing, and projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training and RL. Ex-Amazon, BMW, and AMD.",
     images: ["/assets/img/profile_photo.png"],
   },
   icons: {

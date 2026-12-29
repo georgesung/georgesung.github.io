@@ -6,9 +6,9 @@ import { WorkFeed, type FeedItem } from "@/components/WorkFeed";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "George Sung | AI/ML Engineer",
+  title: "George Sung | AI/ML Engineer — LLM Post-Training & RL",
   description:
-    "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+    "Personal website, writing, and projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training and RL. Ex-Amazon, BMW, and AMD.",
   alternates: {
     canonical: "/",
   },
@@ -23,7 +23,7 @@ const websiteJsonLd = {
       url: "https://www.georgesung.com/",
       name: "George Sung",
       description:
-        "Personal website, blog, and projects of Jou-ching (George) Sung, an AI/ML engineer focused on LLM post-training and reinforcement learning.",
+        "Personal website, writing, and projects of Jou-ching (George) Sung — AI/ML engineer specializing in LLM post-training and RL. Ex-Amazon, BMW, and AMD.",
       publisher: {
         "@id": "https://www.georgesung.com/#person",
       },
@@ -35,7 +35,24 @@ const websiteJsonLd = {
       alternateName: "Jou-ching Sung",
       url: "https://www.georgesung.com/",
       image: "https://www.georgesung.com/assets/img/profile_photo.png",
-      jobTitle: "AI/ML Engineer",
+      jobTitle: "Founding AI/ML Engineer & Tech Lead",
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Michigan",
+      },
+      knowsAbout: [
+        "LLM Post-Training",
+        "Reinforcement Learning",
+        "RLAIF",
+        "RLVR",
+        "GRPO",
+        "On-Policy Distillation",
+        "LLM Serving",
+        "AI Agents",
+        "Recommender Systems",
+        "Autonomous Driving",
+        "Semiconductor Design",
+      ],
       sameAs: [
         "https://www.linkedin.com/in/georgesung/",
         "https://github.com/georgesung",
@@ -95,8 +112,8 @@ export default function Home() {
             Hi, I&apos;m George Sung.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-3">
-            AI/ML engineer focused on LLM post-training and reinforcement learning.
-            Currently founding AI engineer at a generative media AI startup. Previously at Amazon, BMW, and AMD.
+            AI/ML engineer specializing in LLM post-training and reinforcement learning.
+            Currently Founding AI/ML Engineer &amp; Tech Lead at an AI character entertainment startup. Previously at Amazon, BMW, and AMD.
           </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
             All views and opinions expressed here are my own :)

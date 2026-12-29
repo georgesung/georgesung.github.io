@@ -4,16 +4,16 @@ import { ExternalLink } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "About | George Sung",
+  title: "About George Sung | AI/ML Engineer",
   description:
-    "About Jou-ching (George) Sung: AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+    "About Jou-ching (George) Sung: Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
   alternates: {
     canonical: "/about/",
   },
   openGraph: {
-    title: "About | George Sung",
+    title: "About George Sung | AI/ML Engineer",
     description:
-      "About Jou-ching (George) Sung: AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+      "About Jou-ching (George) Sung: Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
     url: "/about/",
     siteName: "George Sung",
     locale: "en_US",
@@ -38,9 +38,30 @@ const profileJsonLd = {
     alternateName: "Jou-ching Sung",
     url: "https://www.georgesung.com/",
     image: "https://www.georgesung.com/assets/img/profile_photo.png",
-    jobTitle: "Founding AI Engineer & Tech Lead",
+    jobTitle: "Founding AI/ML Engineer & Tech Lead",
+    worksFor: {
+      "@type": "Organization",
+      name: "GAZAI",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Michigan",
+    },
+    knowsAbout: [
+      "LLM Post-Training",
+      "Reinforcement Learning",
+      "RLAIF",
+      "RLVR",
+      "GRPO",
+      "On-Policy Distillation",
+      "LLM Serving",
+      "AI Agents",
+      "Recommender Systems",
+      "Autonomous Driving",
+      "Semiconductor Design",
+    ],
     description:
-      "AI/ML engineer focused on LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+      "Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
     sameAs: [
       "https://www.linkedin.com/in/georgesung/",
       "https://github.com/georgesung",
@@ -103,7 +124,7 @@ export default function AboutPage() {
               className="flex items-center justify-between px-4 py-2 bg-secondary text-secondary-foreground rounded-md text-sm font-medium hover:bg-secondary/80 transition-colors"
             >
               <span className="flex items-center gap-2">
-                <span className="text-[16px] leading-none select-none" aria-hidden="true">🤗</span> HuggingFace
+                <span className="text-[16px] leading-none select-none" aria-hidden="true">🤗</span> Hugging Face
               </span>
               <ExternalLink size={14} className="opacity-60" />
             </a>
@@ -131,12 +152,12 @@ export default function AboutPage() {
             <div className="relative pl-6 border-l-2 border-border">
               <div className="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary" />
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-                <h4 className="text-lg font-bold text-foreground">GAZAI (generative media AI startup)</h4>
-                <span className="text-sm font-semibold text-primary">2025+</span>
+                <h4 className="text-lg font-bold text-foreground">GAZAI (AI character entertainment startup)</h4>
+                <span className="text-sm font-semibold text-primary">2025 – Present</span>
               </div>
-              <p className="text-sm font-medium text-foreground mb-1">Founding AI Engineer &amp; Tech Lead</p>
+              <p className="text-sm font-medium text-foreground mb-1">Founding AI/ML Engineer &amp; Tech Lead</p>
               <p className="text-base text-muted-foreground">
-                First AI hire. LLM post-training with reinforcement learning (GRPO, RLAIF, RLVR) for persona-consistent AI characters, self-hosted LLM serving, and AI agents
+                First AI hire building GAZAI&apos;s AI stack from 0→1 for multimodal AI companions. Shipped custom post-trained LLMs into live production using SFT, multi-turn RL (GRPO, RLAIF, RLVR), and on-policy distillation (OPD), alongside self-hosted LLM serving and internal AI agents.
               </p>
             </div>
 
@@ -148,7 +169,7 @@ export default function AboutPage() {
               </div>
               <p className="text-sm font-medium text-foreground mb-1">Machine Learning Engineer</p>
               <p className="text-base text-muted-foreground">
-                Deep learning for large-scale recommender systems at Amazon Music
+                Productionized large-scale deep learning recommender systems and built automated ML retraining &amp; serving pipelines at Amazon Music, serving 50–100M customers.
               </p>
             </div>
 
@@ -160,7 +181,13 @@ export default function AboutPage() {
               </div>
               <p className="text-sm font-medium text-foreground mb-1">Machine Learning Engineer</p>
               <p className="text-base text-muted-foreground">
-                Reinforcement learning and deep learning for autonomous driving
+                Built BMW&apos;s first RL highway lane-change policy and developed deep learning path-planning models deployed in prototype vehicles (published at{" "}
+                <a
+                  href="https://ieeexplore.ieee.org/abstract/document/8917371"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >IEEE ITSC 2019</a>).
               </p>
             </div>
 
@@ -187,15 +214,23 @@ export default function AboutPage() {
               </div>
               <p className="text-sm font-medium text-foreground mb-1">Chip Design Engineer</p>
               <p className="text-base text-muted-foreground">
-                Semiconductor chip design and verification
+                Chip design, 28nm SRAM test-chip tape-outs, Verilog modeling for Steamroller CPUs, and SoC verification for PlayStation 4 and Xbox One processors.
               </p>
             </div>
+          </div>
+
+          {/* Education */}
+          <div className="border-t pt-6 border-border">
+            <h3 className="text-lg font-bold text-foreground mb-2">Education</h3>
+            <p className="text-base text-muted-foreground">
+              <strong className="text-foreground">University of Michigan – Ann Arbor</strong> — M.S. Electrical Engineering, B.S. Computer Engineering
+            </p>
           </div>
 
           <div className="border-t pt-6 border-border">
             <h3 className="text-lg font-bold text-foreground mb-3">More stuff</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Check out my <a href="https://www.linkedin.com/in/georgesung/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LinkedIn</a>, <a href="https://github.com/georgesung" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub</a>, and/or <a href="https://huggingface.co/georgesung" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">HuggingFace</a>.
+              Check out my <a href="https://www.linkedin.com/in/georgesung/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LinkedIn</a>, <a href="https://github.com/georgesung" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub</a>, and/or <a href="https://huggingface.co/georgesung" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Hugging Face</a>.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
