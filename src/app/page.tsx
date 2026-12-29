@@ -35,7 +35,7 @@ const websiteJsonLd = {
       alternateName: "Jou-ching Sung",
       url: "https://www.georgesung.com/",
       image: "https://www.georgesung.com/assets/img/profile_photo.png",
-      jobTitle: "Founding AI/ML Engineer & Tech Lead",
+      jobTitle: "Founding AI/ML Engineer",
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "University of Michigan",
@@ -113,7 +113,7 @@ export default function Home() {
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-3">
             AI/ML engineer specializing in LLM post-training and reinforcement learning.
-            Currently Founding AI/ML Engineer &amp; Tech Lead at an AI character entertainment startup. Previously at Amazon, BMW, and AMD.
+            Currently Founding AI/ML Engineer at an AI character entertainment startup. Previously at Amazon, BMW, and AMD.
           </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
             All views and opinions expressed here are my own :)

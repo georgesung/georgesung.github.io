@@ -6,14 +6,14 @@ import { Github, Linkedin } from "@/components/icons";
 export const metadata: Metadata = {
   title: "About George Sung | AI/ML Engineer",
   description:
-    "About Jou-ching (George) Sung: Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
+    "About Jou-ching (George) Sung: Founding AI/ML Engineer specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
   alternates: {
     canonical: "/about/",
   },
   openGraph: {
     title: "About George Sung | AI/ML Engineer",
     description:
-      "About Jou-ching (George) Sung: Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
+      "About Jou-ching (George) Sung: Founding AI/ML Engineer specializing in LLM post-training and reinforcement learning. Ex-Amazon, BMW, and AMD.",
     url: "/about/",
     siteName: "George Sung",
     locale: "en_US",
@@ -38,7 +38,7 @@ const profileJsonLd = {
     alternateName: "Jou-ching Sung",
     url: "https://www.georgesung.com/",
     image: "https://www.georgesung.com/assets/img/profile_photo.png",
-    jobTitle: "Founding AI/ML Engineer & Tech Lead",
+    jobTitle: "Founding AI/ML Engineer",
     worksFor: {
       "@type": "Organization",
       name: "GAZAI",
@@ -61,7 +61,7 @@ const profileJsonLd = {
       "Semiconductor Design",
     ],
     description:
-      "Founding AI/ML Engineer & Tech Lead specializing in LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
+      "Founding AI/ML Engineer specializing in LLM post-training and reinforcement learning. Previously at Amazon, BMW, and AMD.",
     sameAs: [
       "https://www.linkedin.com/in/georgesung/",
       "https://github.com/georgesung",
